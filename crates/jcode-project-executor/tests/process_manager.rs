@@ -174,7 +174,8 @@ async fn process_filesystem_and_environment_are_project_bounded_macos() {
                 "/bin/sh",
                 "-c",
                 &format!(
-                    "test ! -r '{}' && test ! -r '{}' && ! touch '{}' 2>/dev/null && printf bounded",
+                    "test -z \"${{CARGO_MANIFEST_DIR:-}}\" && test -w \"$TMPDIR\" && \
+                     test ! -r '{}' && test ! -r '{}' && ! touch '{}' 2>/dev/null && printf bounded",
                     outside.display(),
                     link.display(),
                     outside_write.display()

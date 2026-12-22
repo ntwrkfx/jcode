@@ -417,8 +417,15 @@ impl ExecutionProcessManager {
         let runtime_root_value = seatbelt_path(runtime_root)?;
         let mut rules = vec![
             "(version 1)".to_owned(),
-            "(allow default)".to_owned(),
+            "(deny default)".to_owned(),
+            "(allow process*)".to_owned(),
+            "(allow signal (target same-sandbox))".to_owned(),
+            "(allow sysctl-read)".to_owned(),
+            "(allow mach-lookup)".to_owned(),
+            "(allow file-read*)".to_owned(),
+            "(allow file-write* (literal \"/dev/null\"))".to_owned(),
             "(deny network*)".to_owned(),
+            "(deny file-read* (subpath \"/Network\"))".to_owned(),
             "(deny file-read* (subpath \"/Volumes\"))".to_owned(),
             "(deny file-write* (subpath \"/Volumes\"))".to_owned(),
             "(deny file-read* (subpath \"/private/tmp\"))".to_owned(),
